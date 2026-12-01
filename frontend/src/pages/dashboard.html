@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Akron Generics — Executive Admin Dashboard</title>
+<title>Akron Generics — Representative &amp; Inquiries Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -975,21 +975,21 @@ body {
 <!-- Header -->
 <header class="dash-header">
   <div class="dash-header-inner">
-    <a href="index.html" class="brand-zone">
+    <a href="/dashboard" class="brand-zone">
       <img src="src/assets/logo.png" alt="Akron Generics" class="logo-img" onerror="this.style.display='none'">
       <span style="font-family:var(--font-heading);font-weight:800;font-size:17px;color:#0D498F;">AKRON GENERICS</span>
-      <span class="portal-badge">Admin Console</span>
+      <span class="portal-badge" style="background:#0D498F;">Representative Portal</span>
     </a>
     <div class="header-actions">
-      <a href="catalog.html" target="_blank" class="btn-nav-link">
-        <span>Storefront Catalog</span> &rarr;
+      <a href="https://www.akrongenerics.com/catalog" target="_blank" class="btn-nav-link">
+        <span>Storefront Catalog</span> ↗
       </a>
-      <a href="contact.html" target="_blank" class="btn-nav-link">
-        <span>Contact Page</span>
+      <a href="/" class="btn-nav-link" style="color:#9E2235;font-weight:600;border-color:#FECACA;background:#FFF5F5;">
+        <span>Admin Change Portal ⚙️</span>
       </a>
       <button type="button" class="btn-nav-link" onclick="openApiKeyModal()">
         <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#16A34A;margin-right:4px;"></span>
-        <span>Admin Key</span>
+        <span>Rep Key</span>
       </button>
     </div>
   </div>
@@ -1001,13 +1001,13 @@ body {
   <!-- Intro Row -->
   <div class="dash-intro-row">
     <div>
-      <h1 class="dash-title">Executive Product &amp; Lead Management</h1>
-      <p class="dash-desc">Manage products category-wise, update descriptions &amp; images, and follow up with wholesale customer leads.</p>
+      <h1 class="dash-title">Representative Inquiries &amp; Catalog Portal</h1>
+      <p class="dash-desc">Review incoming pharmacy pricing inquiries, customer messages, and view active wholesale inventory schedules.</p>
     </div>
     <div>
-      <button type="button" class="btn-primary-action" onclick="openAddProductModal()">
-        <span id="addProdBtnText">+ Add New Product</span>
-      </button>
+      <a href="/" class="btn-primary-action" style="background:#9E2235;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+        <span>Catalog Change Editor ↗</span>
+      </a>
     </div>
   </div>
 
@@ -1154,9 +1154,9 @@ body {
     <div class="dash-specials-preview-card">
       <div class="specials-card-header-row">
         <div>
-          <div class="specials-eyebrow" id="dashSpecialsEyebrow">AKRON GENERICS · SPECIAL OFFERS</div>
+          <div class="specials-eyebrow" id="dashSpecialsEyebrow">CHRISTMAS &amp; NEW YEAR SPECIALS · DECEMBER 2026</div>
           <h2 class="specials-main-title" id="dashSpecialsTitle">A new month. More opportunity.</h2>
-          <p class="specials-subtitle" id="dashSpecialsSubtitle">Featured prices from our November specials.</p>
+          <p class="specials-subtitle" id="dashSpecialsSubtitle">Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.</p>
         </div>
         <div>
           <button type="button" class="btn-action" onclick="openSpecialsSectionModal()">
@@ -1173,10 +1173,10 @@ body {
       <!-- Bottom Row: Notice & Explore Catalog Link -->
       <div class="specials-bottom-row-preview">
         <div class="specials-notice-text" id="dashSpecialsNotice">
-          Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.
+          Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.
         </div>
         <div>
-          <span class="specials-explore-btn-preview" id="dashSpecialsBtnText">Explore the Catalog ↗</span>
+          <span class="specials-explore-btn-preview" id="dashSpecialsBtnText">Explore December Catalog ↗</span>
         </div>
       </div>
     </div>
@@ -1458,7 +1458,7 @@ body {
       <form id="specialsSectionForm" onsubmit="event.preventDefault(); saveSpecialsSectionDetails();">
         <div class="form-group">
           <label class="form-label" for="secEyebrow">Section Eyebrow</label>
-          <input type="text" id="secEyebrow" class="form-control" value="AKRON GENERICS · SPECIAL OFFERS">
+          <input type="text" id="secEyebrow" class="form-control" value="CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026">
         </div>
         <div class="form-group">
           <label class="form-label" for="secTitle">Main Heading Title <span style="color:#DC2626;">*</span></label>
@@ -1466,20 +1466,20 @@ body {
         </div>
         <div class="form-group">
           <label class="form-label" for="secSubtitle">Subtitle Description</label>
-          <input type="text" id="secSubtitle" class="form-control" value="Featured prices from our November specials.">
+          <input type="text" id="secSubtitle" class="form-control" value="Featured wholesale prices from our December 2026 holiday catalog.">
         </div>
         <div class="form-group">
           <label class="form-label" for="secNotice">Bottom Promotional Disclaimer Notice</label>
-          <textarea id="secNotice" class="form-control" rows="2">Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.</textarea>
+          <textarea id="secNotice" class="form-control" rows="2">Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.</textarea>
         </div>
         <div class="form-row-2">
           <div class="form-group">
             <label class="form-label" for="secCatalogUrl">Catalog PDF / Link</label>
-            <input type="text" id="secCatalogUrl" class="form-control" value="src/november-specials.pdf">
+            <input type="text" id="secCatalogUrl" class="form-control" value="src/december-specials.pdf">
           </div>
           <div class="form-group">
             <label class="form-label" for="secBtnText">Button Label</label>
-            <input type="text" id="secBtnText" class="form-control" value="Explore the Catalog ↗">
+            <input type="text" id="secBtnText" class="form-control" value="Explore December Catalog ↗">
           </div>
         </div>
 

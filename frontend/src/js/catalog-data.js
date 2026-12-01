@@ -597,36 +597,36 @@ window.AKRON_CATALOG = {
     }
   ],
   "specialOffers": {
-    "eyebrow": "AKRON GENERICS · SPECIAL OFFERS",
+    "eyebrow": "CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026",
     "title": "A new month. More opportunity.",
-    "subtitle": "Featured prices from our November specials.",
-    "notice": "Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.",
-    "catalogUrl": "src/november-specials.pdf",
-    "catalogBtnText": "Explore the Catalog ↗",
+    "subtitle": "Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.",
+    "notice": "Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.",
+    "catalogUrl": "src/december-specials.pdf",
+    "catalogBtnText": "Explore December Catalog ↗",
     "items": [
       {
         "id": "SPEC-1",
         "productId": "18366",
         "title": "Quick Touch Safety Pen Needles | 100 CT",
-        "badge": "SPECIAL PRICE",
+        "badge": "DECEMBER SPECIAL",
         "image": "src/assets/products/quick-touch-safety-packaging.png",
         "description": "Safety-shielded pen needle engineered for single-use protection and smooth injection comfort.",
         "ndc": "73317-6816-04"
       },
       {
         "id": "SPEC-2",
-        "productId": "17178",
+        "productId": "17831",
         "title": "Safety Lancets 28G | 100 CT",
-        "badge": "SPECIAL PRICE",
+        "badge": "DECEMBER SPECIAL",
         "image": "src/assets/products/comfort-touch-safety-lancets-28g.jpg",
         "description": "Pressure-activated safety lancet for capillary blood sampling with automatic needle retraction.",
         "ndc": "73317-4683-01"
       },
       {
         "id": "SPEC-3",
-        "productId": "18365",
+        "productId": "16846",
         "title": "Lidocaine 4% Topical Patches | 15 Patches",
-        "badge": "SPECIAL PRICE",
+        "badge": "DECEMBER SPECIAL",
         "image": "src/assets/products/lidocaine-patch-box.png",
         "description": "Maximum strength OTC lidocaine topical patch providing targeted temporary numbing pain relief.",
         "ndc": "73317-6866-05"

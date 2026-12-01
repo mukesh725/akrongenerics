@@ -40,36 +40,36 @@ def get_default_special_offers():
     Returns default monthly special offers structure matching the hero section.
     """
     return {
-        "eyebrow": "AKRON GENERICS · SPECIAL OFFERS",
+        "eyebrow": "CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026",
         "title": "A new month. More opportunity.",
-        "subtitle": "Featured prices from our November specials.",
-        "notice": "Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.",
-        "catalogUrl": "src/november-specials.pdf",
-        "catalogBtnText": "Explore the Catalog ↗",
+        "subtitle": "Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.",
+        "notice": "Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.",
+        "catalogUrl": "src/december-specials.pdf",
+        "catalogBtnText": "Explore December Catalog ↗",
         "items": [
             {
                 "id": "SPEC-1",
                 "productId": "18366",
                 "title": "Quick Touch Safety Pen Needles | 100 CT",
-                "badge": "SPECIAL PRICE",
+                "badge": "DECEMBER SPECIAL",
                 "image": "src/assets/products/quick-touch-safety-packaging.png",
                 "description": "Safety-shielded pen needle engineered for single-use protection and smooth injection comfort.",
                 "ndc": "73317-6816-04"
             },
             {
                 "id": "SPEC-2",
-                "productId": "17178",
+                "productId": "17831",
                 "title": "Safety Lancets 28G | 100 CT",
-                "badge": "SPECIAL PRICE",
+                "badge": "DECEMBER SPECIAL",
                 "image": "src/assets/products/comfort-touch-safety-lancets-28g.jpg",
                 "description": "Pressure-activated safety lancet for capillary blood sampling with automatic needle retraction.",
                 "ndc": "73317-4683-01"
             },
             {
                 "id": "SPEC-3",
-                "productId": "18365",
+                "productId": "16846",
                 "title": "Lidocaine 4% Topical Patches | 15 Patches",
-                "badge": "SPECIAL PRICE",
+                "badge": "DECEMBER SPECIAL",
                 "image": "src/assets/products/lidocaine-patch-box.png",
                 "description": "Maximum strength OTC lidocaine topical patch providing targeted temporary numbing pain relief.",
                 "ndc": "73317-6866-05"
@@ -224,17 +224,17 @@ def save_catalog(catalog_dict):
                     "ndc": str(item.get('ndc') or '').strip()
                 })
 
-        raw_url = str(special_offers.get('catalogUrl') or special_offers.get('catalogLink') or 'src/november-specials.pdf').strip()
+        raw_url = str(special_offers.get('catalogUrl') or special_offers.get('catalogLink') or 'src/december-specials.pdf').strip()
         if not re.match(r'^(https?:\/\/|\/|src\/|[a-zA-Z0-9_\-\.\/]+\.pdf)', raw_url, re.IGNORECASE):
-            raw_url = 'src/november-specials.pdf'
+            raw_url = 'src/december-specials.pdf'
 
         save_obj['specialOffers'] = {
-            "eyebrow": str(special_offers.get('eyebrow') or 'AKRON GENERICS · SPECIAL OFFERS').strip(),
+            "eyebrow": str(special_offers.get('eyebrow') or 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026').strip(),
             "title": str(special_offers.get('title') or special_offers.get('heading') or 'A new month. More opportunity.').strip(),
-            "subtitle": str(special_offers.get('subtitle') or 'Featured prices from our November specials.').strip(),
-            "notice": str(special_offers.get('notice') or 'Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.').strip(),
+            "subtitle": str(special_offers.get('subtitle') or 'Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.').strip(),
+            "notice": str(special_offers.get('notice') or 'Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.').strip(),
             "catalogUrl": raw_url,
-            "catalogBtnText": str(special_offers.get('catalogBtnText') or special_offers.get('catalogButtonText') or 'Explore the Catalog ↗').strip(),
+            "catalogBtnText": str(special_offers.get('catalogBtnText') or special_offers.get('catalogButtonText') or 'Explore December Catalog ↗').strip(),
             "items": valid_items
         }
     else:

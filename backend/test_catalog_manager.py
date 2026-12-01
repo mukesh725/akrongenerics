@@ -177,7 +177,7 @@ class TestCatalogManager(unittest.TestCase):
         self.assertTrue(success, msg)
         reloaded = catalog_manager.load_catalog()
         self.assertEqual(reloaded["specialOffers"]["items"], [])
-        self.assertEqual(reloaded["specialOffers"]["catalogUrl"], "src/november-specials.pdf")
+        self.assertEqual(reloaded["specialOffers"]["catalogUrl"], "src/december-specials.pdf")
 
     def test_special_offers_attribute_whitelisting(self):
         data = catalog_manager.load_catalog()

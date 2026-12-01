@@ -494,6 +494,13 @@ body {
   line-height: 1.4;
   font-weight: 500;
 }
+.about-stat-sub {
+  font-size: 11px;
+  color: #94A3B8;
+  line-height: 1.35;
+  font-weight: 500;
+  margin-top: 3px;
+}
 
 .about-footnote {
   margin-top: 24px;
@@ -1059,8 +1066,21 @@ body {
   .c-footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 </style>
+<link rel="stylesheet" href="src/css/announcement-bar.css">
 </head>
-<body>
+<body class="has-top-announcement">
+<a href="products.html" class="top-announcement-bar" id="topAnnouncementBar" aria-label="December 2026 Monthly Purchase Rewards — View Rewards">
+  <img src="src/assets/rewards/banner-deco-left.png" alt="" class="top-ann-deco top-ann-deco-left" aria-hidden="true">
+  <div class="top-ann-inner">
+    <div class="top-ann-copy">
+      <span class="top-ann-headline">🎁 DECEMBER 2026 MONTHLY PURCHASE REWARDS •</span>
+      <span class="top-ann-sub">PURCHASE $18,500+ TO UNLOCK TOP REWARDS! ⭐</span>
+    </div>
+    <span class="top-ann-btn">VIEW REWARDS →</span>
+    <span class="top-ann-greeting">Merry Christmas &amp;<br>Happy New Year!</span>
+  </div>
+  <img src="src/assets/rewards/banner-deco-right.png" alt="" class="top-ann-deco top-ann-deco-right" aria-hidden="true">
+</a>
 
 <!-- ================= DESKTOP HEADER ================= -->
 <header class="site-header">
@@ -1186,7 +1206,8 @@ body {
           <div class="about-stat-sep" aria-hidden="true"></div>
           <div class="about-stat-item">
             <div class="about-stat-num">41</div>
-            <div class="about-stat-lbl">States licensed in</div>
+            <div class="about-stat-lbl">States Served</div>
+            <div class="about-stat-sub">Direct licensing &amp; third-party distribution network</div>
           </div>
           <div class="about-stat-sep" aria-hidden="true"></div>
           <div class="about-stat-item">
@@ -1223,7 +1244,7 @@ body {
       <div class="facility-counter-badge" aria-live="polite">
         <span class="curr-num" id="facilityCounterCurrent">1</span>
         <span>/</span>
-        <span>11</span>
+        <span>6</span>
       </div>
     </div>
 
@@ -1233,34 +1254,19 @@ body {
         <div class="facility-carousel-card active" data-index="0" role="button" tabindex="0" aria-label="Enlarge photo 1: Akron Generics Main Entrance and Signage">
           <img src="src/assets/facility-gallery/facility-01.jpg" alt="Akron Generics Main Entrance and Facility Signage at 47 Mall Drive, Commack, NY" draggable="false">
         </div>
-        <div class="facility-carousel-card" data-index="1" role="button" tabindex="0" aria-label="Enlarge photo 2: Commack Corporate Headquarters Exterior">
-          <img src="src/assets/facility-gallery/facility-02.jpg" alt="Akron Generics Corporate Headquarters Exterior at Commack, NY" loading="lazy" draggable="false">
-        </div>
-        <div class="facility-carousel-card" data-index="2" role="button" tabindex="0" aria-label="Enlarge photo 3: 47 Mall Drive Corporate Directory and Monument Sign">
-          <img src="src/assets/facility-gallery/facility-03.jpg" alt="47 Mall Drive Corporate Directory and Monument Sign" loading="lazy" draggable="false">
-        </div>
-        <div class="facility-carousel-card" data-index="3" role="button" tabindex="0" aria-label="Enlarge photo 4: Facility Headquarters Exterior Perspective">
+        <div class="facility-carousel-card" data-index="1" role="button" tabindex="0" aria-label="Enlarge photo 2: Facility Headquarters Exterior Perspective">
           <img src="src/assets/facility-gallery/facility-04.jpg" alt="Akron Generics Facility Exterior Perspective" loading="lazy" draggable="false">
         </div>
-        <div class="facility-carousel-card" data-index="4" role="button" tabindex="0" aria-label="Enlarge photo 5: Corporate Architecture and Grounds">
+        <div class="facility-carousel-card" data-index="2" role="button" tabindex="0" aria-label="Enlarge photo 3: Corporate Architecture and Grounds">
           <img src="src/assets/facility-gallery/facility-05.jpg" alt="Akron Generics Corporate Architecture and Facility Grounds" loading="lazy" draggable="false">
         </div>
-        <div class="facility-carousel-card" data-index="5" role="button" tabindex="0" aria-label="Enlarge photo 6: Distribution and Logistics Wing">
+        <div class="facility-carousel-card" data-index="3" role="button" tabindex="0" aria-label="Enlarge photo 4: Distribution and Logistics Wing">
           <img src="src/assets/facility-gallery/facility-06.jpg" alt="Akron Generics Distribution and Loading Logistics Wing" loading="lazy" draggable="false">
         </div>
-        <div class="facility-carousel-card" data-index="6" role="button" tabindex="0" aria-label="Enlarge photo 7: Climate-Controlled Pharmaceutical Storage Aisles">
-          <img src="src/assets/facility-gallery/facility-07.jpg" alt="Climate-Controlled Warehouse Storage Aisles and NDC Inventory" loading="lazy" draggable="false">
-        </div>
-        <div class="facility-carousel-card" data-index="7" role="button" tabindex="0" aria-label="Enlarge photo 8: Order Verification, Packaging and Fulfillment Operations">
-          <img src="src/assets/facility-gallery/facility-08.jpg" alt="Order Verification, Packaging and Fulfillment Operations" loading="lazy" draggable="false">
-        </div>
-        <div class="facility-carousel-card" data-index="8" role="button" tabindex="0" aria-label="Enlarge photo 9: High-Density NDC Inventory Bins and Fulfillment">
-          <img src="src/assets/facility-gallery/facility-09.jpg" alt="Pharmaceutical Inventory Bins and Fulfillment Stations" loading="lazy" draggable="false">
-        </div>
-        <div class="facility-carousel-card" data-index="9" role="button" tabindex="0" aria-label="Enlarge photo 10: High-Bay Inventory Staging and Quality Verification">
+        <div class="facility-carousel-card" data-index="4" role="button" tabindex="0" aria-label="Enlarge photo 5: High-Bay Inventory Staging and Quality Verification">
           <img src="src/assets/facility-gallery/facility-10.jpg" alt="High-Bay Inventory Racks and Order Verification Staging" loading="lazy" draggable="false">
         </div>
-        <div class="facility-carousel-card" data-index="10" role="button" tabindex="0" aria-label="Enlarge photo 11: Secure Warehouse Distribution Storage">
+        <div class="facility-carousel-card" data-index="5" role="button" tabindex="0" aria-label="Enlarge photo 6: Secure Warehouse Distribution Storage">
           <img src="src/assets/facility-gallery/facility-11.jpg" alt="Secure Warehouse Storage Racks and Logistics Floor" loading="lazy" draggable="false">
         </div>
       </div>
@@ -1286,7 +1292,7 @@ body {
       <button type="button" class="facility-lightbox-arrow next" onclick="lightboxNav(1)" aria-label="Next Photo">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
-      <div class="facility-lightbox-counter" id="facilityLightboxCounter">1 / 11</div>
+      <div class="facility-lightbox-counter" id="facilityLightboxCounter">1 / 6</div>
     </div>
   </div>
 
@@ -1436,14 +1442,9 @@ function handleDrawerClick(e) {
 // ================= FACILITY PHOTO CAROUSEL (SEAMLESS INFINITE LOOP & 2s AUTO-SLIDE) =================
 var facilityImages = [
   'src/assets/facility-gallery/facility-01.jpg',
-  'src/assets/facility-gallery/facility-02.jpg',
-  'src/assets/facility-gallery/facility-03.jpg',
   'src/assets/facility-gallery/facility-04.jpg',
   'src/assets/facility-gallery/facility-05.jpg',
   'src/assets/facility-gallery/facility-06.jpg',
-  'src/assets/facility-gallery/facility-07.jpg',
-  'src/assets/facility-gallery/facility-08.jpg',
-  'src/assets/facility-gallery/facility-09.jpg',
   'src/assets/facility-gallery/facility-10.jpg',
   'src/assets/facility-gallery/facility-11.jpg'
 ];

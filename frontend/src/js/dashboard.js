@@ -44,7 +44,15 @@
   };
 
   function getAuthHeader() {
-    const key = localStorage.getItem('akron_admin_key');
+    // Prefer secure ephemeral sessionStorage; migrate legacy localStorage if present
+    let key = sessionStorage.getItem('akron_admin_key');
+    if (!key) {
+      key = localStorage.getItem('akron_admin_key');
+      if (key) {
+        sessionStorage.setItem('akron_admin_key', key);
+        localStorage.removeItem('akron_admin_key');
+      }
+    }
     if (key) {
       return { 'Authorization': `Bearer ${key}` };
     }
@@ -986,7 +994,8 @@
   // ADMIN API KEY MODAL
   // ----------------------------------------------------------------------------
   window.openApiKeyModal = function () {
-    document.getElementById('adminKeyInput').value = localStorage.getItem('akron_admin_key') || '';
+    const key = sessionStorage.getItem('akron_admin_key') || localStorage.getItem('akron_admin_key') || '';
+    document.getElementById('adminKeyInput').value = key;
     document.getElementById('apiKeyModal').classList.add('open');
   };
 
@@ -997,9 +1006,11 @@
   window.saveApiKey = function () {
     const key = document.getElementById('adminKeyInput').value.trim();
     if (key) {
-      localStorage.setItem('akron_admin_key', key);
-      showToast('Admin API key saved to browser session.');
+      sessionStorage.setItem('akron_admin_key', key);
+      localStorage.removeItem('akron_admin_key');
+      showToast('Admin API key securely saved to browser session.');
     } else {
+      sessionStorage.removeItem('akron_admin_key');
       localStorage.removeItem('akron_admin_key');
       showToast('Using local development default access.');
     }
@@ -1016,12 +1027,12 @@
 
   window.renderSpecialOffersTab = function () {
     const specialsData = currentCatalog.specialOffers || {
-      eyebrow: 'AKRON GENERICS · SPECIAL OFFERS',
+      eyebrow: 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026',
       title: 'A new month. More opportunity.',
-      subtitle: 'Featured prices from our November specials.',
-      notice: 'Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.',
-      catalogUrl: 'src/november-specials.pdf',
-      catalogBtnText: 'Explore the Catalog ↗',
+      subtitle: 'Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.',
+      notice: 'Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.',
+      catalogUrl: 'src/december-specials.pdf',
+      catalogBtnText: 'Explore December Catalog ↗',
       items: []
     };
 
@@ -1032,11 +1043,11 @@
     const btnTextEl = document.getElementById('dashSpecialsBtnText');
     const gridEl = document.getElementById('dashSpecialsGrid');
 
-    if (eyebrowEl) eyebrowEl.textContent = specialsData.eyebrow || 'AKRON GENERICS · SPECIAL OFFERS';
+    if (eyebrowEl) eyebrowEl.textContent = specialsData.eyebrow || 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026';
     if (titleEl) titleEl.textContent = specialsData.title || 'A new month. More opportunity.';
-    if (subtitleEl) subtitleEl.textContent = specialsData.subtitle || 'Featured prices from our November specials.';
-    if (noticeEl) noticeEl.textContent = specialsData.notice || 'Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.';
-    if (btnTextEl) btnTextEl.textContent = specialsData.catalogBtnText || 'Explore the Catalog ↗';
+    if (subtitleEl) subtitleEl.textContent = specialsData.subtitle || 'Featured wholesale prices from our December 2026 holiday catalog.';
+    if (noticeEl) noticeEl.textContent = specialsData.notice || 'Promotional allocation. Offer valid December 1 – December 31, 2026.';
+    if (btnTextEl) btnTextEl.textContent = specialsData.catalogBtnText || 'Explore December Catalog ↗';
 
     const items = specialsData.items || [];
     const kpiSpecials = document.getElementById('kpiSpecialsCount');
@@ -1254,12 +1265,12 @@
 
     if (!currentCatalog.specialOffers) {
       currentCatalog.specialOffers = {
-        eyebrow: 'AKRON GENERICS · SPECIAL OFFERS',
+        eyebrow: 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026',
         title: 'A new month. More opportunity.',
-        subtitle: 'Featured prices from our November specials.',
-        notice: 'Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.',
-        catalogUrl: 'src/november-specials.pdf',
-        catalogBtnText: 'Explore the Catalog ↗',
+        subtitle: 'Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.',
+        notice: 'Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.',
+        catalogUrl: 'src/december-specials.pdf',
+        catalogBtnText: 'Explore December Catalog ↗',
         items: []
       };
     }
@@ -1417,12 +1428,12 @@
   // Section Details Modal
   window.openSpecialsSectionModal = function () {
     const data = currentCatalog.specialOffers || {};
-    document.getElementById('secEyebrow').value = data.eyebrow || 'AKRON GENERICS · SPECIAL OFFERS';
+    document.getElementById('secEyebrow').value = data.eyebrow || 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026';
     document.getElementById('secTitle').value = data.title || 'A new month. More opportunity.';
-    document.getElementById('secSubtitle').value = data.subtitle || 'Featured prices from our November specials.';
-    document.getElementById('secNotice').value = data.notice || 'Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.';
-    document.getElementById('secCatalogUrl').value = data.catalogUrl || 'src/november-specials.pdf';
-    document.getElementById('secBtnText').value = data.catalogBtnText || 'Explore the Catalog ↗';
+    document.getElementById('secSubtitle').value = data.subtitle || 'Featured wholesale prices from our December 2026 holiday catalog.';
+    document.getElementById('secNotice').value = data.notice || 'Promotional allocation. Offer valid December 1 – December 31, 2026.';
+    document.getElementById('secCatalogUrl').value = data.catalogUrl || 'src/december-specials.pdf';
+    document.getElementById('secBtnText').value = data.catalogBtnText || 'Explore December Catalog ↗';
 
     document.getElementById('specialsSectionModal').classList.add('open');
   };
@@ -1436,12 +1447,12 @@
       currentCatalog.specialOffers = { items: [] };
     }
 
-    currentCatalog.specialOffers.eyebrow = (document.getElementById('secEyebrow').value || '').trim() || 'AKRON GENERICS · SPECIAL OFFERS';
+    currentCatalog.specialOffers.eyebrow = (document.getElementById('secEyebrow').value || '').trim() || 'CHRISTMAS & NEW YEAR SPECIALS · DECEMBER 2026';
     currentCatalog.specialOffers.title = (document.getElementById('secTitle').value || '').trim() || 'A new month. More opportunity.';
-    currentCatalog.specialOffers.subtitle = (document.getElementById('secSubtitle').value || '').trim() || 'Featured prices from our November specials.';
+    currentCatalog.specialOffers.subtitle = (document.getElementById('secSubtitle').value || '').trim() || 'Featured wholesale prices from our December 2026 holiday catalog.';
     currentCatalog.specialOffers.notice = (document.getElementById('secNotice').value || '').trim();
-    currentCatalog.specialOffers.catalogUrl = (document.getElementById('secCatalogUrl').value || '').trim() || 'src/november-specials.pdf';
-    currentCatalog.specialOffers.catalogBtnText = (document.getElementById('secBtnText').value || '').trim() || 'Explore the Catalog ↗';
+    currentCatalog.specialOffers.catalogUrl = (document.getElementById('secCatalogUrl').value || '').trim() || 'src/december-specials.pdf';
+    currentCatalog.specialOffers.catalogBtnText = (document.getElementById('secBtnText').value || '').trim() || 'Explore December Catalog ↗';
 
     fetch('/api/admin/specials/save', {
       method: 'POST',

@@ -159,7 +159,7 @@ h1,h2,h3,h4,.d{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
 /* ---------- Site Header (Transparent on Hero -> White on Scroll) ---------- */
 .site-header {
   position: fixed;
-  top: 0;
+  top: 60px;
   left: 0;
   right: 0;
   width: 100%;
@@ -2098,7 +2098,7 @@ h1,h2,h3,h4,.d{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
   .site-header{display:none}
   .mobile-nav{
     display:flex!important;
-    position:fixed;top:12px;left:10px;right:10px;z-index:90;
+    position:fixed;top:58px;left:10px;right:10px;z-index:90;
     transition:background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .mobile-nav .logo-white{display:block !important}
@@ -2370,7 +2370,7 @@ h1,h2,h3,h4,.d{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
 }
 .mobile-nav-drawer{
   position:fixed;top:0;left:0;right:0;bottom:0;
-  background:rgba(22,24,15,.55);backdrop-filter:blur(6px);z-index:100;
+  background:rgba(22,24,15,.55);backdrop-filter:blur(6px);z-index:120;
   opacity:0;pointer-events:none;transition:opacity .25s ease;
   display:none;justify-content:flex-end;overflow:hidden;
 }
@@ -2404,8 +2404,22 @@ h1,h2,h3,h4,.d{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
   box-shadow:0 4px 14px rgba(160,38,48,.35);
 }
 </style>
+<link rel="stylesheet" href="src/css/announcement-bar.css">
 </head>
-<body>
+<body class="page-home has-top-announcement mobile-nav-floating">
+
+<a href="products.html" class="top-announcement-bar" id="topAnnouncementBar" aria-label="December 2026 Monthly Purchase Rewards — View Rewards">
+  <img src="src/assets/rewards/banner-deco-left.png" alt="" class="top-ann-deco top-ann-deco-left" aria-hidden="true">
+  <div class="top-ann-inner">
+    <div class="top-ann-copy">
+      <span class="top-ann-headline">🎁 DECEMBER 2026 MONTHLY PURCHASE REWARDS •</span>
+      <span class="top-ann-sub">PURCHASE $18,500+ TO UNLOCK TOP REWARDS! ⭐</span>
+    </div>
+    <span class="top-ann-btn">VIEW REWARDS →</span>
+    <span class="top-ann-greeting">Merry Christmas &amp;<br>Happy New Year!</span>
+  </div>
+  <img src="src/assets/rewards/banner-deco-right.png" alt="" class="top-ann-deco top-ann-deco-right" aria-hidden="true">
+</a>
 
 <header class="site-header" id="siteHeader">
   <div class="site-header-inner">
@@ -2505,7 +2519,7 @@ h1,h2,h3,h4,.d{font-family:var(--sans);font-weight:300;letter-spacing:-.03em}
   </video>
   <div class="hero-scrim" aria-hidden="true" style="position: absolute !important; inset: 0 !important; z-index: 1 !important; pointer-events: none !important; background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.12) 30%, rgba(0, 0, 0, 0.20) 70%, rgba(0, 0, 0, 0.55) 100%), rgba(0, 0, 0, 0.40) !important;"></div>
   
-  <div class="hero-centered-container" style="position: relative !important; z-index: 2 !important; width: 100% !important; max-width: 980px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 140px 24px 80px !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important;">
+  <div class="hero-centered-container" style="position: relative !important; z-index: 2 !important; width: 100% !important; max-width: 980px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: clamp(136px, 16vh, 170px) 24px 72px !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important;">
     <h1 class="hero-title" style="font-family: var(--sans) !important; font-size: clamp(48px, 5.5vw, 82px) !important; line-height: 1.05 !important; color: #ffffff !important; font-weight: 750 !important; letter-spacing: -0.035em !important; margin: 0 auto 22px auto !important; text-align: center !important; max-width: 860px !important; text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95), 0 8px 45px rgba(0, 0, 0, 0.8) !important;">Your Pharmacy.<br>Our Priority.</h1>
     <p class="hero-subtitle" style="font-family: var(--body) !important; color: rgba(255, 255, 255, 0.96) !important; font-size: clamp(17px, 1.5vw, 21px) !important; max-width: 700px !important; font-weight: 450 !important; line-height: 1.6 !important; margin: 0 auto 34px auto !important; text-align: center !important; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 4px 28px rgba(0, 0, 0, 0.8) !important;">NABP-accredited pharmaceutical wholesaler specializing in high-AWP generics, OTCs, diabetic care, and diagnostic essentials with maximized reimbursement.</p>
     
@@ -3259,12 +3273,12 @@ function handleDrawerClick(e) {
   }
 }
 
-// Header scroll transformation (Transparent -> Scrolled White)
+// Header scroll transformation (Transparent -> Scrolled White) below fixed announcement bar
 function handleHeaderScroll() {
   var siteHeader = document.getElementById('siteHeader');
   var mobileNav = document.getElementById('mobileNav');
   var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-  
+
   if (scrollY > 30) {
     if (siteHeader) siteHeader.classList.add('scrolled');
     if (mobileNav) mobileNav.classList.add('scrolled');

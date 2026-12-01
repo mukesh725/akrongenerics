@@ -588,7 +588,145 @@ body {
   transform: scale(1.03);
 }
 
-/* ---------- SECTION 2: NOVEMBER SPECIALS ---------- */
+/* ---------- SECTION 1: DECEMBER HOLIDAY HERO PURE IMAGE SLIDER ---------- */
+.rewards-hero-slider {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 6px;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: #073825;
+  border: 1px solid rgba(22, 24, 15, 0.08);
+  box-shadow: 0 14px 38px rgba(7, 34, 26, 0.16);
+}
+.rewards-hero-desktop {
+  display: block;
+  aspect-ratio: 3456 / 1152;
+}
+.rewards-hero-mobile {
+  display: none;
+}
+.rewards-slider-panel,
+.rewards-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.rewards-track {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.reward-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+}
+.reward-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rewards-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.rewards-nav-arrow:hover {
+  background: rgba(15, 23, 42, 0.85);
+  transform: translateY(-50%) scale(1.06);
+}
+.rewards-nav-arrow.prev { left: 14px; }
+.rewards-nav-arrow.next { right: 14px; }
+
+.rewards-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.52);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.rewards-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.rewards-dot.active {
+  width: 24px;
+  background: #FCD34D;
+}
+
+.december-flyer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+}
+.december-flyer-label {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #09261E;
+  margin-right: 4px;
+}
+.december-cat-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.december-cat-chip:hover {
+  border-color: #9E2235;
+  color: #9E2235;
+  background: #FFF5F5;
+}
+
+/* ---------- SECTION 2: DECEMBER SPECIALS ---------- */
 .specials-card-wrapper {
   background: #FFFFFF;
   border-radius: var(--r-card);
@@ -800,6 +938,8 @@ body {
   font-weight: 700;
   padding: 12px 24px;
   border-radius: var(--r-pill);
+  border: none;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1034,6 +1174,15 @@ body {
 @media (max-width: 640px) {
   body { padding: 6px 4px; }
   .wrap { margin-top: 64px; }
+  .rewards-hero-desktop { display: none; }
+  .rewards-hero-mobile { display: block; border-radius: 16px; height: auto; aspect-ratio: 16 / 9; }
+  .reward-slide img { width: 100%; height: 100%; object-fit: cover; }
+  .rewards-nav-arrow { width: 28px; height: 28px; font-size: 16px; }
+  .rewards-nav-arrow.prev { left: 8px; }
+  .rewards-nav-arrow.next { right: 8px; }
+  .rewards-dots { bottom: 8px; padding: 4px 9px; gap: 6px; }
+  .rewards-dot { width: 6px; height: 6px; }
+  .rewards-dot.active { width: 18px; }
   .products-section-card, .specials-card-wrapper, .contour-banner-card { padding: 16px 12px; border-radius: 16px; }
   .section-title { font-size: clamp(20px, 5.5vw, 24px); }
   .section-subtitle { font-size: 12.5px; }
@@ -1353,17 +1502,77 @@ body {
 
 <div class="wrap">
 
-  <!-- ================= SECTION 1: NOVEMBER SPECIALS ================= -->
+  <!-- ================= SECTION 1A: DESKTOP WEB SLIDER (4 WIDE 3:1 BANNERS) ================= -->
+  <section class="rewards-hero-slider rewards-hero-desktop" id="rewardsDesktopSection">
+    <div class="rewards-slider-panel" id="rewardsDesktopPanel">
+      <button type="button" class="rewards-nav-arrow prev" onclick="event.stopPropagation(); window.desktopRewardSlider.step(-1)" aria-label="Previous reward">&lsaquo;</button>
+      <div class="rewards-track" id="rewardsDesktopTrack">
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/web-tier-1-5000.png" alt="$5,000+ Spend: $300 Gift Card or Apple Watch SE">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/web-tier-2-8500.png" alt="$8,500+ Spend: $600 Gift Card or Latest Apple iPad Mini">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/web-tier-3-14500.png" alt="$14,500+ Spend: Apple iPhone 18 Pro (256 GB)">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/web-tier-4-18500.png" alt="$18,500+ Spend: Apple iPhone 18 Pro Max (512 GB)">
+        </div>
+      </div>
+      <button type="button" class="rewards-nav-arrow next" onclick="event.stopPropagation(); window.desktopRewardSlider.step(1)" aria-label="Next reward">&rsaquo;</button>
+      <div class="rewards-dots" id="rewardsDesktopDots">
+        <button type="button" class="rewards-dot active" onclick="event.stopPropagation(); window.desktopRewardSlider.goTo(0)" aria-label="Tier 1 ($5,000+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.desktopRewardSlider.goTo(1)" aria-label="Tier 2 ($8,500+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.desktopRewardSlider.goTo(2)" aria-label="Tier 3 ($14,500+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.desktopRewardSlider.goTo(3)" aria-label="Tier 4 ($18,500+)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 1B: MOBILE SLIDER (ORIGINAL 16:9 BANNERS) ================= -->
+  <section class="rewards-hero-slider rewards-hero-mobile" id="rewardsSliderSection">
+    <div class="rewards-slider-panel" id="rewardsSliderPanel">
+      <button type="button" class="rewards-nav-arrow prev" onclick="event.stopPropagation(); window.mobileRewardSlider.step(-1)" aria-label="Previous reward">&lsaquo;</button>
+      <div class="rewards-track" id="rewardsTrack">
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/slide-1-overview.jpg" alt="December 2026 Monthly Purchase Rewards — All Tiers">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/slide-2-5000.jpg" alt="$5,000+ Spend: $300 Gift Card or Apple Watch SE">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/slide-3-8500.jpg" alt="$8,500+ Spend: $600 Gift Card or Latest Apple iPad Mini">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/slide-4-14500.jpg" alt="$14,500+ Spend: Apple iPhone 18 Pro (256 GB)">
+        </div>
+        <div class="reward-slide" onclick="openPdfModal('src/december-rewards.pdf', 'December 2026 Monthly Purchase Rewards')">
+          <img src="src/assets/rewards/slide-5-18500.jpg" alt="$18,500+ Spend: Apple iPhone 18 Pro Max (512 GB)">
+        </div>
+      </div>
+      <button type="button" class="rewards-nav-arrow next" onclick="event.stopPropagation(); window.mobileRewardSlider.step(1)" aria-label="Next reward">&rsaquo;</button>
+      <div class="rewards-dots" id="rewardsDots">
+        <button type="button" class="rewards-dot active" onclick="event.stopPropagation(); window.mobileRewardSlider.goTo(0)" aria-label="All Rewards Overview"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.mobileRewardSlider.goTo(1)" aria-label="Tier 1 ($5,000+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.mobileRewardSlider.goTo(2)" aria-label="Tier 2 ($8,500+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.mobileRewardSlider.goTo(3)" aria-label="Tier 3 ($14,500+)"></button>
+        <button type="button" class="rewards-dot" onclick="event.stopPropagation(); window.mobileRewardSlider.goTo(4)" aria-label="Tier 4 ($18,500+)"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: DECEMBER SPECIALS ================= -->
   <section class="specials-card-wrapper" id="specialsCardWrapper">
-    <div class="section-eyebrow" id="specialsEyebrow">AKRON GENERICS · SPECIAL OFFERS</div>
+    <div class="section-eyebrow" id="specialsEyebrow">CHRISTMAS &amp; NEW YEAR SPECIALS · DECEMBER 2026</div>
     <h1 class="section-title" id="specialsTitle">A new month. More opportunity.</h1>
-    <p class="section-subtitle" id="specialsSubtitle">Featured prices from our November specials.</p>
+    <p class="section-subtitle" id="specialsSubtitle">Featured wholesale prices from our December 2026 holiday catalog — combine up to 3 orders to earn Apple rewards.</p>
 
     <div class="specials-grid" id="specialsGrid">
       <!-- Special 1: Safety Pen Needles -->
       <article class="p-card" onclick="openProductPreview('18366')" role="button" tabindex="0" aria-label="View Quick Touch Safety Pen Needles details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('18366');}">
         <div class="p-card-image-box">
-          <span class="p-card-pill">SPECIAL PRICE</span>
+          <span class="p-card-pill">DECEMBER SPECIAL</span>
           <img src="src/assets/products/quick-touch-safety-packaging.png" alt="Quick Touch Safety Pen Needles" loading="lazy">
           <div class="p-card-quick-view"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Quick View</span></div>
         </div>
@@ -1375,9 +1584,9 @@ body {
       </article>
 
       <!-- Special 2: Safety Lancets -->
-      <article class="p-card" onclick="openProductPreview('17178')" role="button" tabindex="0" aria-label="View Safety Lancets 28G details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('17178');}">
+      <article class="p-card" onclick="openProductPreview('17831')" role="button" tabindex="0" aria-label="View Safety Lancets 28G details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('17831');}">
         <div class="p-card-image-box">
-          <span class="p-card-pill">SPECIAL PRICE</span>
+          <span class="p-card-pill">DECEMBER SPECIAL</span>
           <img src="src/assets/products/comfort-touch-safety-lancets-28g.jpg" alt="Safety Lancets 28G" loading="lazy">
           <div class="p-card-quick-view"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Quick View</span></div>
         </div>
@@ -1389,9 +1598,9 @@ body {
       </article>
 
       <!-- Special 3: Lidocaine Patches -->
-      <article class="p-card" onclick="openProductPreview('18365')" role="button" tabindex="0" aria-label="View Lidocaine 4% Patches details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('18365');}">
+      <article class="p-card" onclick="openProductPreview('16846')" role="button" tabindex="0" aria-label="View Lidocaine 4% Patches details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('16846');}">
         <div class="p-card-image-box">
-          <span class="p-card-pill">SPECIAL PRICE</span>
+          <span class="p-card-pill">DECEMBER SPECIAL</span>
           <img src="src/assets/products/lidocaine-patch-box.png" alt="Lidocaine 4% Patches" loading="lazy">
           <div class="p-card-quick-view"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Quick View</span></div>
         </div>
@@ -1403,7 +1612,7 @@ body {
       </article>
 
       <!-- Special 4: Contour Next 100 CT -->
-      <article class="p-card" onclick="openProductPreview('18368')" role="button" tabindex="0" aria-label="View Contour Next Test Strips 100 CT details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('18368');}">
+      <article class="p-card" onclick="openProductPreview('CONTOUR-100')" role="button" tabindex="0" aria-label="View Contour Next Test Strips 100 CT details" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPreview('CONTOUR-100');}">
         <div class="p-card-image-box">
           <span class="p-card-pill">AUTHORIZED DEALER</span>
           <img src="src/assets/products/contour-next-100ct.jpg" alt="Contour Next Test Strips 100 CT" loading="lazy">
@@ -1416,9 +1625,21 @@ body {
         </div>
       </article>
     </div>
+
+    <div class="december-flyer-strip">
+      <span class="december-flyer-label">Full 4-Page December Flyer:</span>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=1', 'December Specials · Diabetes Care &amp; Devices')">Diabetes Care (16)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=1', 'December Specials · Medical Devices &amp; Vials')">Devices &amp; Vials (12)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=2', 'December Specials · Pain Relief &amp; Fever')">Pain Relief (12)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=2', 'December Specials · Cough, Cold &amp; Allergy')">Cough &amp; Allergy (14)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=3', 'December Specials · Digestive &amp; Wellness')">Digestive (4)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=3', 'December Specials · Skin Care &amp; Dermatology')">Skin Care (17)</button>
+      <button type="button" class="december-cat-chip" onclick="openPdfModal('src/december-specials.pdf#page=4', 'December Specials · Prescription Generics')">Rx Generics (16)</button>
+    </div>
+
     <div class="specials-bottom-row">
-      <span class="specials-notice" id="specialsNotice">Promotional allocation. Offer valid till November 30, 2026. Confirm availability before ordering.</span>
-      <a href="src/november-specials.pdf" id="specialsCatalogLink" target="_blank" onclick="openPdfModal(this.getAttribute('href'), 'November Specials Catalog'); return false;" class="btn-red-pill">Explore the Catalog ↗</a>
+      <span class="specials-notice" id="specialsNotice">Promotional allocation. Offer valid December 1 – December 31, 2026 (max 3 orders, non-returnable). Confirm availability before ordering.</span>
+      <a href="src/december-specials.pdf" id="specialsCatalogLink" target="_blank" onclick="openPdfModal(this.getAttribute('href'), 'Christmas &amp; New Year Specials · December 2026'); return false;" class="btn-red-pill">Explore December Catalog ↗</a>
     </div>
   </section>
 
@@ -1733,6 +1954,59 @@ document.addEventListener('click', function(e) {
     });
   }
 })();
+
+// Rewards Auto-Looping Image Sliders (Desktop 3:1 + Mobile 16:9)
+function createRewardSlider(panelId, trackId, dotsId) {
+  var track = document.getElementById(trackId);
+  var dotsWrap = document.getElementById(dotsId);
+  var panel = document.getElementById(panelId);
+  if (!track) return { goTo: function(){}, step: function(){} };
+
+  var totalSlides = track.children.length;
+  var currentSlide = 0;
+  var autoTimer = null;
+
+  function renderSlide(idx) {
+    currentSlide = (idx + totalSlides) % totalSlides;
+    track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+    if (dotsWrap) {
+      var dots = dotsWrap.querySelectorAll('.rewards-dot');
+      dots.forEach(function(dot, i) {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+  }
+
+  function startAutoLoop() {
+    stopAutoLoop();
+    autoTimer = setInterval(function() {
+      renderSlide(currentSlide + 1);
+    }, 3500);
+  }
+
+  function stopAutoLoop() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  if (panel) {
+    panel.addEventListener('mouseenter', stopAutoLoop);
+    panel.addEventListener('mouseleave', startAutoLoop);
+  }
+
+  startAutoLoop();
+
+  return {
+    goTo: function(idx) { renderSlide(idx); startAutoLoop(); },
+    step: function(delta) { renderSlide(currentSlide + delta); startAutoLoop(); }
+  };
+}
+
+window.desktopRewardSlider = createRewardSlider('rewardsDesktopPanel', 'rewardsDesktopTrack', 'rewardsDesktopDots');
+window.mobileRewardSlider = createRewardSlider('rewardsSliderPanel', 'rewardsTrack', 'rewardsDots');
 </script>
+<script src="src/js/holiday-snow.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,141 @@
+/* ---------- Fixed Top Announcement Bar (December Rewards Banner) ---------- */
+.top-announcement-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  padding: 0 68px;
+  background: linear-gradient(90deg, #023825 0%, #07593A 50%, #023A26 100%);
+  border-bottom: 1.5px solid rgba(252, 211, 77, 0.40);
+  z-index: 150;
+  overflow: hidden;
+  text-decoration: none;
+  color: #ffffff;
+  font-family: var(--sans, 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  box-sizing: border-box;
+  transition: filter 0.2s ease;
+}
+.top-announcement-bar:hover {
+  filter: brightness(1.06);
+}
+.top-ann-deco {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+}
+.top-ann-deco-left { left: 0; }
+.top-ann-deco-right { right: 0; }
+.top-ann-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1180px;
+  width: 100%;
+}
+.top-ann-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.22;
+  text-align: center;
+}
+.top-ann-headline {
+  color: #FCD34D;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.top-ann-sub {
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.top-ann-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(180deg, #C8233A 0%, #9E182B 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #E8C060;
+  border-radius: 9999px;
+  padding: 6px 16px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+.top-ann-greeting {
+  color: #FEF3C7;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Push fixed/sticky headers & inner page content down by fixed bar height */
+body.has-top-announcement .site-header {
+  top: 60px !important;
+}
+body.has-top-announcement:not(.page-home):not(.page-onboarding) {
+  padding-top: 76px !important;
+}
+body.has-top-announcement.page-onboarding {
+  padding-top: 60px !important;
+}
+body.has-top-announcement.page-onboarding .top-nav {
+  top: 60px !important;
+}
+body.has-top-announcement .mobile-nav-drawer {
+  z-index: 220 !important;
+}
+
+@media (max-width: 1080px) {
+  .top-announcement-bar { height: 48px; padding: 0 42px; }
+  .top-ann-inner { gap: 10px; }
+  .top-ann-headline { font-size: 10.5px; }
+  .top-ann-sub { font-size: 10px; }
+  .top-ann-btn { padding: 4px 10px; font-size: 10px; }
+  .top-ann-greeting { display: none; }
+
+  body.has-top-announcement .site-header { top: 48px !important; }
+  body.has-top-announcement .mobile-nav { top: 48px !important; }
+  body.has-top-announcement.mobile-nav-floating .mobile-nav { top: 58px !important; }
+  body.has-top-announcement:not(.page-home):not(.page-onboarding) { padding-top: 56px !important; }
+  body.has-top-announcement.page-onboarding { padding-top: 48px !important; }
+  body.has-top-announcement.page-onboarding .top-nav { top: 48px !important; }
+}
+
+@media (max-width: 560px) {
+  .top-announcement-bar { height: 44px; padding: 0 10px; }
+  .top-ann-deco { display: none; }
+  .top-ann-headline { font-size: 9.5px; white-space: normal; line-height: 1.15; }
+  .top-ann-sub { display: none; }
+  .top-ann-btn { padding: 4px 9px; font-size: 9.5px; }
+
+  body.has-top-announcement .site-header { top: 44px !important; }
+  body.has-top-announcement .mobile-nav { top: 44px !important; }
+  body.has-top-announcement.mobile-nav-floating .mobile-nav { top: 54px !important; }
+  body.has-top-announcement:not(.page-home):not(.page-onboarding) { padding-top: 52px !important; }
+  body.has-top-announcement.page-onboarding { padding-top: 44px !important; }
+  body.has-top-announcement.page-onboarding .top-nav { top: 44px !important; }
+}
